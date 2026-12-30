@@ -23,6 +23,29 @@ import Foundation
  public func verifyEmail(_ data:[String:Any]) async throws -> [String:Any] {try await call("auth/verify-email",data)}
  public func session(_ data:[String:Any]) async throws -> [String:Any] {try await call("auth/session",data)}
  public func logout(_ data:[String:Any]) async throws -> [String:Any] {try await call("auth/logout",data)}
+ public func watch(_ data:[String:Any]) async throws -> [String:Any] {
+  try await call("database/watch",data)
+ }
+ @nonobjc public func onSnapshot(_ query:[String:Any], next:@escaping ([String:Any])->Void, error:@escaping (Error)->Void) -> Task<Void,Never> {
+  Task {
+   var q=query, delay:UInt64=500_000_000
+   while !Task.isCancelled {
+    do {
+     let page=try await watch(q)
+     if Task.isCancelled {return}
+     if page["changed"] as? Bool == true { next(page) }
+     q["cursor"]=page["resume"];delay=500_000_000
+    } catch let failure {
+     if Task.isCancelled {return}
+     error(failure)
+     let e=failure as NSError
+     if e.domain=="Zamin" && [400,401,403,404,422].contains(e.code){return}
+     try? await Task.sleep(nanoseconds:delay);delay=min(delay*2,30_000_000_000)
+    }
+   }
+  }
+ }
+
  public func rows(_ data:[String:Any]) async throws -> [String:Any] {try await call("database/list",data)}
  public func uploadFile(_ data:[String:Any]) async throws -> [String:Any] {try await call("storage/upload",data)}
  public func downloadFile(_ data:[String:Any]) async throws -> [String:Any] {try await call("storage/download",data)}

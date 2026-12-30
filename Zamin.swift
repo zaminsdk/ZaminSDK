@@ -24,6 +24,21 @@ import Foundation
  public func session(_ data:[String:Any]) async throws -> [String:Any] {try await call("auth/session",data)}
  public func logout(_ data:[String:Any]) async throws -> [String:Any] {try await call("auth/logout",data)}
  public func rows(_ data:[String:Any]) async throws -> [String:Any] {try await call("database/list",data)}
+ public func uploadFile(_ data:[String:Any]) async throws -> [String:Any] {try await call("storage/upload",data)}
+ public func downloadFile(_ data:[String:Any]) async throws -> [String:Any] {try await call("storage/download",data)}
+ public func listFiles(_ data:[String:Any]) async throws -> [String:Any] {try await call("storage/list",data)}
+ public func fileInfo(_ data:[String:Any]) async throws -> [String:Any] {try await call("storage/info",data)}
+ public func createFolder(_ data:[String:Any]) async throws -> [String:Any] {try await call("storage/mkdir",data)}
+ public func moveFile(_ data:[String:Any]) async throws -> [String:Any] {try await call("storage/move",data)}
+ public func deleteFile(_ data:[String:Any]) async throws -> [String:Any] {try await call("storage/delete",data)}
+ public func updateFileMetadata(_ data:[String:Any]) async throws -> [String:Any] {try await call("storage/metadata",data)}
+ public func shareFile(_ data:[String:Any]) async throws -> [String:Any] {try await call("storage/share",data)}
+ public func revokeFileLink(_ data:[String:Any]) async throws -> [String:Any] {try await call("storage/revoke-link",data)}
+ public func startUpload(_ data:[String:Any]) async throws -> [String:Any] {try await call("storage/start",data)}
+ public func uploadPart(_ data:[String:Any]) async throws -> [String:Any] {try await call("storage/part",data)}
+ public func uploadStatus(_ data:[String:Any]) async throws -> [String:Any] {try await call("storage/status",data)}
+ public func finishUpload(_ data:[String:Any]) async throws -> [String:Any] {try await call("storage/finish",data)}
+ public func cancelUpload(_ data:[String:Any]) async throws -> [String:Any] {try await call("storage/cancel",data)}
  public func insert(_ data:[String:Any]) async throws -> [String:Any] {try await call("database/insert",data)}
  public func update(_ data:[String:Any]) async throws -> [String:Any] {try await call("database/update",data)}
  public func remove(_ data:[String:Any]) async throws -> [String:Any] {try await call("database/delete",data)}

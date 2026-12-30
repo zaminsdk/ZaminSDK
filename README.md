@@ -27,3 +27,11 @@ Licensed under Apache-2.0.
 Add ZaminService-Info.plist from the Push integration to the app target. Enable Push Notifications in Signing & Capabilities. Use @UIApplicationDelegateAdaptor(ZaminPushDelegate.self) in SwiftUI or forward APNs callbacks to ZaminPush from the existing delegate. Call ZaminPush.enable { device, error in } on user action and try await ZaminPush.disable() before logout. Remove any standalone ZaminPush.swift first.
 
 https://docs.zamin.app/push?lang=en&track=mobile&code=swift
+
+## Storage · 1.3.0
+
+https://docs.zamin.app/storage
+
+Use the app authentication token. Files are private by default. Data is base64, offsets are bytes. Send up to 524288 bytes per part. Use if_match to replace an existing file.
+
+uploadFile, downloadFile, listFiles, fileInfo, createFolder, moveFile, deleteFile, updateFileMetadata, shareFile, revokeFileLink, startUpload, uploadPart, uploadStatus, finishUpload, cancelUpload

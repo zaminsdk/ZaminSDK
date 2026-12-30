@@ -21,3 +21,9 @@ Download the source archives from the release or select a platform in the [insta
 Create an app in [Zamin Console](https://console.zamin.app). Use the public App ID. Never put a secret key in your application. Enable email sign-in and grant access only to the necessary table fields. Zamin ID and email sessions are independent. Background notifications require separate platform integration.
 
 Licensed under Apache-2.0.
+
+## Native APNs on iOS
+
+Add ZaminService-Info.plist from the Push integration to the app target. Enable Push Notifications in Signing & Capabilities. Use @UIApplicationDelegateAdaptor(ZaminPushDelegate.self) in SwiftUI or forward APNs callbacks to ZaminPush from the existing delegate. Call ZaminPush.enable { device, error in } on user action and try await ZaminPush.disable() before logout. Remove any standalone ZaminPush.swift first.
+
+https://docs.zamin.app/push?lang=en&track=mobile&code=swift
